@@ -1,0 +1,440 @@
+/* ——— Общие размеры модалок ——— */
+
+.modal.obsidianki-modal {
+  width: min(760px, 92vw);
+  max-width: 92vw;
+}
+
+.obsidianki-content {
+  padding-top: 4px;
+}
+
+/* ——— Сессия повторения ——— */
+
+.obsidianki-review {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 400px;
+}
+
+.obsidianki-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.obsidianki-header-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.obsidianki-remaining {
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.obsidianki-badge {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-on-accent);
+  background: var(--interactive-accent);
+  white-space: nowrap;
+}
+
+.obsidianki-badge-zh {
+  background: var(--color-red, #e5534b);
+}
+
+.obsidianki-source {
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 2px 8px;
+  border-radius: var(--radius-s);
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.obsidianki-source:hover {
+  color: var(--text-normal);
+  border-color: var(--background-modifier-border);
+  background: var(--background-modifier-hover);
+}
+
+.obsidianki-progress {
+  height: 6px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--background-modifier-border);
+}
+
+.obsidianki-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--interactive-accent);
+  transition: width 180ms ease;
+}
+
+.obsidianki-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  padding: 28px 26px;
+  border-radius: var(--radius-l);
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  overflow-wrap: anywhere;
+}
+
+.obsidianki-front {
+  font-size: 1.3em;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.obsidianki-front > :first-child,
+.obsidianki-answer-body > :first-child {
+  margin-top: 0;
+}
+
+.obsidianki-front > :last-child,
+.obsidianki-answer-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* ——— Китайские карточки ——— */
+
+.obsidianki-front-label {
+  margin-bottom: 8px;
+  font-size: var(--font-ui-smaller);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.obsidianki-hanzi {
+  font-size: 2.6em;
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: var(--text-normal);
+}
+
+.obsidianki-hanzi-small {
+  font-size: 2em;
+}
+
+.obsidianki-translation-front {
+  font-size: 1.6em;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--text-normal);
+}
+
+.obsidianki-front-hint {
+  margin-top: 12px;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+}
+
+.obsidianki-pinyin {
+  font-size: 1.5em;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--text-accent);
+  letter-spacing: 0.02em;
+}
+
+.obsidianki-translation {
+  font-size: 1.2em;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--text-normal);
+}
+
+.obsidianki-answer {
+  padding-top: 18px;
+  border-top: 1px dashed var(--background-modifier-border);
+  font-size: 1.1em;
+}
+
+.obsidianki-answer-label {
+  margin-bottom: 8px;
+  font-size: var(--font-ui-smaller);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.obsidianki-answer-body {
+  line-height: 1.55;
+}
+
+.obsidianki-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.obsidianki-show {
+  min-width: 200px;
+}
+
+.obsidianki-hint {
+  min-height: 1.2em;
+  text-align: center;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+}
+
+.obsidianki-ratings {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 0;
+  align-items: stretch;
+}
+
+.obsidianki-grade {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 78px;
+  padding: 12px 8px 10px;
+  border-radius: var(--radius-m);
+  border: 1px solid var(--background-modifier-border);
+  border-top-width: 3px;
+  background: var(--interactive-normal);
+  box-shadow: none;
+  cursor: pointer;
+  transition: background 120ms ease, transform 120ms ease;
+}
+
+.obsidianki-grade:hover {
+  background: var(--interactive-hover);
+}
+
+.obsidianki-grade:active {
+  transform: translateY(1px);
+}
+
+.obsidianki-grade-label {
+  line-height: 1.2;
+  font-weight: 600;
+  font-size: var(--font-ui-small);
+  color: var(--text-normal);
+  white-space: nowrap;
+}
+
+.obsidianki-grade-interval {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+
+.obsidianki-grade-key {
+  margin-top: 0;
+  font-size: 10px;
+  color: var(--text-faint);
+}
+
+.obsidianki-grade-again {
+  border-top-color: #e5534b;
+}
+
+.obsidianki-grade-hard {
+  border-top-color: #d29922;
+}
+
+.obsidianki-grade-good {
+  border-top-color: #3fb950;
+}
+
+.obsidianki-grade-easy {
+  border-top-color: #58a6ff;
+}
+
+/* ——— Завершение сессии ——— */
+
+.obsidianki-done {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.obsidianki-done-icon {
+  color: var(--interactive-accent);
+}
+
+.obsidianki-done-icon svg {
+  width: 56px;
+  height: 56px;
+}
+
+.obsidianki-done-title {
+  font-size: 1.5em;
+  font-weight: 700;
+}
+
+.obsidianki-done-text {
+  color: var(--text-muted);
+}
+
+.obsidianki-done-note {
+  font-size: var(--font-ui-small);
+  color: var(--text-faint);
+  max-width: 44ch;
+}
+
+/* ——— Статистика ——— */
+
+.obsidianki-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.obsidianki-stat {
+  padding: 14px 16px;
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+}
+
+.obsidianki-stat-value {
+  font-size: 1.6em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.obsidianki-stat-label {
+  margin-top: 2px;
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+}
+
+.obsidianki-chart-title {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.obsidianki-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 130px;
+  padding: 8px 4px 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.obsidianki-chart-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+  height: 100%;
+  gap: 6px;
+}
+
+.obsidianki-chart-bar {
+  border-radius: 4px 4px 0 0;
+  background: var(--interactive-accent);
+  opacity: 0.85;
+  transition: opacity 120ms ease;
+}
+
+.obsidianki-chart-bar:hover {
+  opacity: 1;
+}
+
+.obsidianki-chart-bar.is-empty {
+  background: var(--background-modifier-border);
+}
+
+.obsidianki-chart-label {
+  text-align: center;
+  font-size: 10px;
+  color: var(--text-faint);
+  min-height: 12px;
+}
+
+.obsidianki-stats-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+/* ——— Подтверждение ——— */
+
+.obsidianki-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* ——— Настройки ——— */
+
+.obsidianki-syntax p {
+  margin: 10px 0 4px;
+  color: var(--text-muted);
+}
+
+.obsidianki-syntax pre {
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-s);
+  background: var(--background-primary-alt);
+  border: 1px solid var(--background-modifier-border);
+  font-size: var(--font-ui-small);
+  white-space: pre-wrap;
+}
+
+.obsidianki-settings-summary {
+  color: var(--text-muted);
+}
+
+/* ——— Статус-бар ——— */
+
+.obsidianki-status {
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.obsidianki-status-due {
+  color: var(--text-accent);
+}
+
+/* ——— Узкие экраны ——— */
+
+@media (max-width: 560px) {
+  .obsidianki-ratings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .obsidianki-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .obsidianki-card {
+    padding: 20px 16px;
+  }
+}

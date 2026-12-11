@@ -1,0 +1,10 @@
+{
+  "id": "obsidianki",
+  "name": "Obsidianki",
+  "version": "0.2.0",
+  "minAppVersion": "1.6.0",
+  "description": "Китайские карточки с иероглифами, пиньинем и переводом: интервальное повторение, статистика и экспорт в Anki.",
+  "author": "stepa",
+  "authorUrl": "",
+  "isDesktopOnly": false
+}
