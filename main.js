@@ -724,7 +724,6 @@ var ReviewModal = class extends import_obsidian.Modal {
     void this.renderMarkdown(card.answer, container);
   }
   async renderNext() {
-    var _a, _b;
     this.clearComponents();
     this.revealed = false;
     this.contentEl.empty();
@@ -759,12 +758,14 @@ var ReviewModal = class extends import_obsidian.Modal {
     if (card.kind === "zh") {
       meta.createSpan({ cls: "obsidianki-badge obsidianki-badge-zh", text: "\u043A\u0438\u0442\u0430\u0439\u0441\u043A\u0430\u044F" });
     }
-    const sourceName = (_b = (_a = card.sourcePath.split("/").pop()) == null ? void 0 : _a.replace(/\.md$/, "")) != null ? _b : "";
     const sourceButton = header.createEl("button", {
       cls: "obsidianki-source",
-      attr: { title: card.sourcePath }
+      attr: {
+        title: card.sourcePath,
+        "aria-label": `\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0437\u0430\u043C\u0435\u0442\u043A\u0443: ${card.sourcePath}`
+      }
     });
-    sourceButton.setText(sourceName);
+    (0, import_obsidian.setIcon)(sourceButton, "file-text");
     sourceButton.addEventListener("click", () => {
       void this.app.workspace.openLinkText(card.sourcePath, "", "tab");
     });
