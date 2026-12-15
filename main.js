@@ -749,15 +749,6 @@ var ReviewModal = class extends import_obsidian.Modal {
       cls: "obsidianki-remaining",
       text: `\u041E\u0441\u0442\u0430\u043B\u043E\u0441\u044C: ${remaining}`
     });
-    if (isNew(card)) {
-      meta.createSpan({ cls: "obsidianki-badge", text: "\u043D\u043E\u0432\u0430\u044F" });
-    }
-    if (card.reversed) {
-      meta.createSpan({ cls: "obsidianki-badge", text: "\u043E\u0431\u0440\u0430\u0442\u043D\u0430\u044F" });
-    }
-    if (card.kind === "zh") {
-      meta.createSpan({ cls: "obsidianki-badge obsidianki-badge-zh", text: "\u043A\u0438\u0442\u0430\u0439\u0441\u043A\u0430\u044F" });
-    }
     const sourceButton = header.createEl("button", {
       cls: "obsidianki-source",
       attr: {

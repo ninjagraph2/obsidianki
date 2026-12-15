@@ -38,19 +38,6 @@
   white-space: nowrap;
 }
 
-.obsidianki-badge {
-  padding: 1px 8px;
-  border-radius: 999px;
-  font-size: var(--font-ui-smaller);
-  color: var(--text-on-accent);
-  background: var(--interactive-accent);
-  white-space: nowrap;
-}
-
-.obsidianki-badge-zh {
-  background: var(--color-red, #e5534b);
-}
-
 .obsidianki-source {
   display: inline-flex;
   align-items: center;
