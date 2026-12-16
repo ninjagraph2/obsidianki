@@ -72,6 +72,7 @@ Hola::привет
 - **Обратные карточки** — карточки «ответ → вопрос». Для китайских карточек — «перевод → иероглиф + пиньинь».
 - **Панель статуса** — количество карточек к повторению.
 - **Файл экспорта** — путь внутри хранилища для TSV/CSV.
+- **Язык интерфейса** — русский или английский. По умолчанию берётся язык Obsidian; если он не поддерживается, используется английский.
 
 ## Команды
 
@@ -112,6 +113,27 @@ npm run dev
 npm run check:parser -- "путь\к\заметке.md"
 ```
 
-## Лицензия
+## English
+
+Obsidianki brings Anki-style spaced repetition to Obsidian. Cards live in your
+regular notes, progress is stored separately, and the deck can be exported to
+TSV or CSV. It works for any language or topic.
+
+- **Card syntax:** `question::answer`; `question:::answer` also creates the
+  reverse card; multiline cards use a `?` line between question and answer.
+- **Chinese cards** are detected automatically (characters, pinyin, translation)
+  and shown in a dedicated layout; reverse “translation → characters + pinyin”
+  cards are optional.
+- **Settings:** card folder/note, new cards per day, learning steps, reverse
+  cards, status bar, export path and interface language (Russian or English,
+  following Obsidian by default with English as the fallback).
+- **Commands:** start review, review the current note, sync cards, show
+  statistics, export to TSV (Anki) or CSV.
+
+Install with [BRAT](https://github.com/TfTHacker/obsidian42-brat): **Add Beta
+Plugin** → `ninjagraph2/obsidianki`, then enable **Obsidianki** in Settings →
+Community plugins.
+
+## License
 
 MIT

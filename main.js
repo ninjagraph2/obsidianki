@@ -444,7 +444,8 @@ var DEFAULT_SETTINGS = {
   learningSteps: "1, 10",
   showStatusBar: true,
   reverseCards: false,
-  exportPath: "obsidianki-export.tsv"
+  exportPath: "obsidianki-export.tsv",
+  language: "auto"
 };
 function normalizeFolder(folder) {
   return folder.trim().replace(/\\/g, "/").replace(/^\/+|\/+$/g, "");
@@ -467,6 +468,228 @@ function dateKey(timestamp) {
 function startOfToday(timestamp) {
   const date = new Date(timestamp);
   return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+}
+
+// src/i18n.ts
+var en = {
+  ribbonReview: "Review cards",
+  ribbonStats: "Card statistics",
+  "cmd.startReview": "Start review",
+  "cmd.reviewCurrentNote": "Review cards from the current note",
+  "cmd.sync": "Sync cards",
+  "cmd.stats": "Show statistics",
+  "cmd.exportTsv": "Export cards to TSV (Anki)",
+  "cmd.exportCsv": "Export cards to CSV",
+  "notice.synced": "Cards synced: {total} total, {added} added, {removed} removed.",
+  "notice.syncError": "Could not read the cards. See the console for details.",
+  "notice.noCardsNote": "There are no cards to review in this note.",
+  "notice.noCards": "There are no cards to review.",
+  "notice.openNote": "Open a note with cards.",
+  "notice.noExport": "There are no cards to export.",
+  "notice.exported": "Exported {count} cards to {path}",
+  "notice.exportError": "Could not export the cards. See the console for details.",
+  "notice.progressReset": "Progress reset.",
+  "status.due": "Anki: {count} due",
+  "status.done": "Anki: all reviewed",
+  "status.title": "Overdue: {due}. New available: {available}.",
+  "grade.again": "Again",
+  "grade.hard": "Hard",
+  "grade.good": "Good",
+  "grade.easy": "Easy",
+  "front.label.translation": "Translation",
+  "front.label.hanzi": "Characters",
+  "front.hint.reversed": "Recall the characters and pinyin",
+  "front.hint.normal": "Recall the pinyin and translation",
+  remaining: "{count} left",
+  "aria.openNote": "Open note: {path}",
+  "showAnswer": "Show answer",
+  "hint.reveal": "Space or Enter \u2014 show the answer",
+  answer: "Answer",
+  "hint.grades": "1 \u2014 again \xB7 2 \u2014 hard \xB7 3 \u2014 good \xB7 4 \u2014 easy",
+  "done.title": "Done!",
+  "done.text": "Cards reviewed: {reviewed}. New: {newCount}.",
+  "done.note": "{due} more due \u2014 you can start another session.",
+  close: "Close",
+  "stats.title": "Card statistics",
+  "stats.total": "Total cards",
+  "stats.due": "Due",
+  "stats.new": "New",
+  "stats.learning": "Learning",
+  "stats.today": "Today",
+  "stats.streak": "Day streak",
+  "stats.chart": "Reviews in the last 14 days",
+  "stats.start": "Start review",
+  cancel: "Cancel",
+  "duration.lessMinute": "<1 min",
+  "duration.minutes": "{count} min",
+  "duration.hours": "{count} h",
+  "duration.days": "{count} d",
+  "duration.months": "{count} mo",
+  "duration.years": "{count} y",
+  "settings.language": "Interface language",
+  "settings.language.desc": "Language of the review window, commands, notifications and settings. Some labels update after reloading Obsidian.",
+  "settings.auto": "Same as Obsidian",
+  "settings.ru": "Russian",
+  "settings.en": "English",
+  "settings.cards": "Cards",
+  "settings.folder": "Folder or note with cards",
+  "settings.folder.desc": "A folder or a specific note with cards, for example \u201CEnglish\u201D or \u201CEnglish/Words\u201D. Leave empty to search the whole vault.",
+  "settings.folder.placeholder": "English/Words",
+  "settings.newPerDay": "New cards per day",
+  "settings.newPerDay.desc": "How many new cards to show per day across all sessions.",
+  "settings.learningSteps": "Learning steps",
+  "settings.learningSteps.desc": "Intervals in minutes separated by commas. \u201C1, 10\u201D works like Anki: the card returns after 1 and 10 minutes, then moves to days.",
+  "settings.reverse": "Reverse cards",
+  "settings.reverse.desc": "Create reverse \u201Canswer \u2192 question\u201D cards. For Chinese cards the reverse side is translation \u2192 characters and pinyin. Off by default.",
+  "settings.statusBar": "Status bar",
+  "settings.statusBar.desc": "Show the number of cards due at the bottom of the window.",
+  "settings.export": "Export",
+  "settings.exportPath": "Export file",
+  "settings.exportPath.desc": "Path inside the vault. The TSV and CSV export commands live in the command palette.",
+  "settings.syntax": "Syntax",
+  "settings.syntax.1": "A regular card is a question and an answer separated by two colons:",
+  "settings.syntax.example1": "Capital of France::Paris\nHola::hello",
+  "settings.syntax.2": "Three colons create an extra \u201Canswer \u2192 question\u201D card:",
+  "settings.syntax.example2": "France:::Paris",
+  "settings.syntax.3": "A multiline card is a question, a line with \u201C?\u201D, then the answer:",
+  "settings.syntax.example3": "What is overfitting?\n?\nThe model memorizes noise in the training data\nand performs worse on new data.",
+  "settings.syntax.4": "Chinese cards are detected automatically: characters, pinyin and translation.",
+  "settings.syntax.example4": "\u6211:::w\u01D2 (I)\n\u4F60:::n\u01D0 (you)",
+  "settings.syntax.5": "The translation can follow a dash or be a separate field:",
+  "settings.syntax.example5": "\u6211:::w\u01D2 \u2014 I\n\u6211::w\u01D2::I",
+  "settings.progress": "Progress",
+  "settings.summary": "{total} cards in the collection, {due} due.",
+  "settings.reset": "Reset progress",
+  "settings.reset.desc": "Delete the review schedule and statistics. The cards themselves stay in your notes.",
+  "settings.reset.button": "Reset",
+  "settings.resetConfirm.title": "Reset progress?",
+  "settings.resetConfirm.message": "All intervals, grades and statistics will be deleted. The cards in your notes will not change.",
+  "settings.resetConfirm.confirm": "Reset"
+};
+var ru = {
+  ribbonReview: "\u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u044C \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438",
+  ribbonStats: "\u0421\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0430 \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A",
+  "cmd.startReview": "\u041D\u0430\u0447\u0430\u0442\u044C \u043F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u0438\u0435",
+  "cmd.reviewCurrentNote": "\u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u044C \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438 \u0438\u0437 \u0442\u0435\u043A\u0443\u0449\u0435\u0439 \u0437\u0430\u043C\u0435\u0442\u043A\u0438",
+  "cmd.sync": "\u041E\u0431\u043D\u043E\u0432\u0438\u0442\u044C \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438",
+  "cmd.stats": "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u0441\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0443",
+  "cmd.exportTsv": "\u042D\u043A\u0441\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438 \u0432 TSV (Anki)",
+  "cmd.exportCsv": "\u042D\u043A\u0441\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438 \u0432 CSV",
+  "notice.synced": "\u041A\u0430\u0440\u0442\u043E\u0447\u043A\u0438 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u044B: \u0432\u0441\u0435\u0433\u043E {total}, \u0434\u043E\u0431\u0430\u0432\u043B\u0435\u043D\u043E {added}, \u0443\u0434\u0430\u043B\u0435\u043D\u043E {removed}.",
+  "notice.syncError": "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044C \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438. \u041F\u043E\u0434\u0440\u043E\u0431\u043D\u043E\u0441\u0442\u0438 \u0432 \u043A\u043E\u043D\u0441\u043E\u043B\u0438.",
+  "notice.noCardsNote": "\u0412 \u044D\u0442\u043E\u0439 \u0437\u0430\u043C\u0435\u0442\u043A\u0435 \u043D\u0435\u0442 \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A \u043A \u043F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u0438\u044E.",
+  "notice.noCards": "\u041D\u0435\u0442 \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A \u043A \u043F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u0438\u044E.",
+  "notice.openNote": "\u041E\u0442\u043A\u0440\u043E\u0439\u0442\u0435 \u0437\u0430\u043C\u0435\u0442\u043A\u0443 \u0441 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0430\u043C\u0438.",
+  "notice.noExport": "\u041D\u0435\u0442 \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A \u0434\u043B\u044F \u044D\u043A\u0441\u043F\u043E\u0440\u0442\u0430.",
+  "notice.exported": "\u042D\u043A\u0441\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u043E {count} \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A \u0432 {path}",
+  "notice.exportError": "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u044D\u043A\u0441\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438. \u041F\u043E\u0434\u0440\u043E\u0431\u043D\u043E\u0441\u0442\u0438 \u0432 \u043A\u043E\u043D\u0441\u043E\u043B\u0438.",
+  "notice.progressReset": "\u041F\u0440\u043E\u0433\u0440\u0435\u0441\u0441 \u0441\u0431\u0440\u043E\u0448\u0435\u043D.",
+  "status.due": "\u0410\u043D\u043A\u0438: {count} \u043A \u043F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u0438\u044E",
+  "status.done": "\u0410\u043D\u043A\u0438: \u0432\u0441\u0451 \u043F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u043E",
+  "status.title": "\u041F\u0440\u043E\u0441\u0440\u043E\u0447\u0435\u043D\u043E: {due}. \u041D\u043E\u0432\u044B\u0445 \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u043E: {available}.",
+  "grade.again": "\u0421\u043D\u043E\u0432\u0430",
+  "grade.hard": "\u0422\u0440\u0443\u0434\u043D\u043E",
+  "grade.good": "\u0425\u043E\u0440\u043E\u0448\u043E",
+  "grade.easy": "\u041B\u0435\u0433\u043A\u043E",
+  "front.label.translation": "\u041F\u0435\u0440\u0435\u0432\u043E\u0434",
+  "front.label.hanzi": "\u0418\u0435\u0440\u043E\u0433\u043B\u0438\u0444\u044B",
+  "front.hint.reversed": "\u0412\u0441\u043F\u043E\u043C\u043D\u0438\u0442\u0435 \u0438\u0435\u0440\u043E\u0433\u043B\u0438\u0444\u044B \u0438 \u043F\u0438\u043D\u044C\u0438\u043D\u044C",
+  "front.hint.normal": "\u0412\u0441\u043F\u043E\u043C\u043D\u0438\u0442\u0435 \u043F\u0438\u043D\u044C\u0438\u043D\u044C \u0438 \u043F\u0435\u0440\u0435\u0432\u043E\u0434",
+  remaining: "\u041E\u0441\u0442\u0430\u043B\u043E\u0441\u044C: {count}",
+  "aria.openNote": "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0437\u0430\u043C\u0435\u0442\u043A\u0443: {path}",
+  showAnswer: "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u043E\u0442\u0432\u0435\u0442",
+  "hint.reveal": "\u041F\u0440\u043E\u0431\u0435\u043B \u0438\u043B\u0438 Enter \u2014 \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u043E\u0442\u0432\u0435\u0442",
+  answer: "\u041E\u0442\u0432\u0435\u0442",
+  "hint.grades": "1 \u2014 \u0441\u043D\u043E\u0432\u0430 \xB7 2 \u2014 \u0442\u0440\u0443\u0434\u043D\u043E \xB7 3 \u2014 \u0445\u043E\u0440\u043E\u0448\u043E \xB7 4 \u2014 \u043B\u0435\u0433\u043A\u043E",
+  "done.title": "\u0413\u043E\u0442\u043E\u0432\u043E!",
+  "done.text": "\u041F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u043E \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A: {reviewed}. \u041D\u043E\u0432\u044B\u0445: {newCount}.",
+  "done.note": "\u041A \u043F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u0438\u044E \u0435\u0449\u0451 {due} \u2014 \u043C\u043E\u0436\u043D\u043E \u0437\u0430\u043F\u0443\u0441\u0442\u0438\u0442\u044C \u0441\u0435\u0441\u0441\u0438\u044E \u0437\u0430\u043D\u043E\u0432\u043E.",
+  close: "\u0417\u0430\u043A\u0440\u044B\u0442\u044C",
+  "stats.title": "\u0421\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0430 \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A",
+  "stats.total": "\u0412\u0441\u0435\u0433\u043E \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A",
+  "stats.due": "\u041A \u043F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u0438\u044E",
+  "stats.new": "\u041D\u043E\u0432\u044B\u0435",
+  "stats.learning": "\u0412 \u043E\u0431\u0443\u0447\u0435\u043D\u0438\u0438",
+  "stats.today": "\u0421\u0435\u0433\u043E\u0434\u043D\u044F",
+  "stats.streak": "\u0421\u0435\u0440\u0438\u044F \u0434\u043D\u0435\u0439",
+  "stats.chart": "\u041F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u0438\u044F \u0437\u0430 14 \u0434\u043D\u0435\u0439",
+  "stats.start": "\u041D\u0430\u0447\u0430\u0442\u044C \u043F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u0438\u0435",
+  cancel: "\u041E\u0442\u043C\u0435\u043D\u0430",
+  "duration.lessMinute": "<1 \u043C\u0438\u043D",
+  "duration.minutes": "{count} \u043C\u0438\u043D",
+  "duration.hours": "{count} \u0447",
+  "duration.days": "{count} \u0434\u043D",
+  "duration.months": "{count} \u043C\u0435\u0441",
+  "duration.years": "{count} \u0433",
+  "settings.language": "\u042F\u0437\u044B\u043A \u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441\u0430",
+  "settings.language.desc": "\u042F\u0437\u044B\u043A \u043E\u043A\u043D\u0430 \u043F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u0438\u044F, \u043A\u043E\u043C\u0430\u043D\u0434, \u0443\u0432\u0435\u0434\u043E\u043C\u043B\u0435\u043D\u0438\u0439 \u0438 \u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043A. \u0427\u0430\u0441\u0442\u044C \u043F\u043E\u0434\u043F\u0438\u0441\u0435\u0439 \u043E\u0431\u043D\u043E\u0432\u0438\u0442\u0441\u044F \u043F\u043E\u0441\u043B\u0435 \u043F\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438 Obsidian.",
+  "settings.auto": "\u041A\u0430\u043A \u0432 Obsidian",
+  "settings.ru": "\u0420\u0443\u0441\u0441\u043A\u0438\u0439",
+  "settings.en": "\u0410\u043D\u0433\u043B\u0438\u0439\u0441\u043A\u0438\u0439",
+  "settings.cards": "\u041A\u0430\u0440\u0442\u043E\u0447\u043A\u0438",
+  "settings.folder": "\u041F\u0430\u043F\u043A\u0430 \u0438\u043B\u0438 \u0437\u0430\u043C\u0435\u0442\u043A\u0430 \u0441 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0430\u043C\u0438",
+  "settings.folder.desc": "\u041C\u043E\u0436\u043D\u043E \u0443\u043A\u0430\u0437\u0430\u0442\u044C \u043F\u0430\u043F\u043A\u0443 \u0438\u043B\u0438 \u043A\u043E\u043D\u043A\u0440\u0435\u0442\u043D\u0443\u044E \u0437\u0430\u043C\u0435\u0442\u043A\u0443 \u0441 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0430\u043C\u0438, \u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440 \xAB\u0410\u043D\u0433\u043B\u0438\u0439\u0441\u043A\u0438\u0439\xBB \u0438\u043B\u0438 \xAB\u0410\u043D\u0433\u043B\u0438\u0439\u0441\u043A\u0438\u0439/\u0421\u043B\u043E\u0432\u0430\xBB. \u041F\u0443\u0441\u0442\u043E \u2014 \u0438\u0441\u043A\u0430\u0442\u044C \u0432\u043E \u0432\u0441\u0451\u043C \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0435.",
+  "settings.folder.placeholder": "\u0410\u043D\u0433\u043B\u0438\u0439\u0441\u043A\u0438\u0439/\u0421\u043B\u043E\u0432\u0430",
+  "settings.newPerDay": "\u041D\u043E\u0432\u044B\u0445 \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A \u0432 \u0434\u0435\u043D\u044C",
+  "settings.newPerDay.desc": "\u0421\u043A\u043E\u043B\u044C\u043A\u043E \u043D\u043E\u0432\u044B\u0445 \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u0437\u0430 \u0434\u0435\u043D\u044C \u0432\u043E \u0432\u0441\u0435\u0445 \u0441\u0435\u0441\u0441\u0438\u044F\u0445.",
+  "settings.learningSteps": "\u0428\u0430\u0433\u0438 \u043E\u0431\u0443\u0447\u0435\u043D\u0438\u044F",
+  "settings.learningSteps.desc": "\u0418\u043D\u0442\u0435\u0440\u0432\u0430\u043B\u044B \u0432 \u043C\u0438\u043D\u0443\u0442\u0430\u0445 \u0447\u0435\u0440\u0435\u0437 \u0437\u0430\u043F\u044F\u0442\u0443\u044E. \xAB1, 10\xBB \u2014 \u043A\u0430\u043A \u0432 Anki: \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0430 \u0432\u0435\u0440\u043D\u0451\u0442\u0441\u044F \u0447\u0435\u0440\u0435\u0437 1 \u0438 10 \u043C\u0438\u043D\u0443\u0442, \u0437\u0430\u0442\u0435\u043C \u043F\u0435\u0440\u0435\u0439\u0434\u0451\u0442 \u043D\u0430 \u0434\u043D\u0438.",
+  "settings.reverse": "\u041E\u0431\u0440\u0430\u0442\u043D\u044B\u0435 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438",
+  "settings.reverse.desc": "\u0421\u043E\u0437\u0434\u0430\u0432\u0430\u0442\u044C \u043E\u0431\u0440\u0430\u0442\u043D\u044B\u0435 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438 \xAB\u043E\u0442\u0432\u0435\u0442 \u2192 \u0432\u043E\u043F\u0440\u043E\u0441\xBB. \u0414\u043B\u044F \u043A\u0438\u0442\u0430\u0439\u0441\u043A\u0438\u0445 \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A \u043E\u0431\u0440\u0430\u0442\u043D\u0430\u044F \u0441\u0442\u043E\u0440\u043E\u043D\u0430 \u2014 \u043F\u0435\u0440\u0435\u0432\u043E\u0434 \u2192 \u0438\u0435\u0440\u043E\u0433\u043B\u0438\u0444 \u0438 \u043F\u0438\u043D\u044C\u0438\u043D\u044C. \u041F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E \u0432\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u043E.",
+  "settings.statusBar": "\u041F\u0430\u043D\u0435\u043B\u044C \u0441\u0442\u0430\u0442\u0443\u0441\u0430",
+  "settings.statusBar.desc": "\u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u0432\u043D\u0438\u0437\u0443 \u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A \u043A \u043F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u0438\u044E.",
+  "settings.export": "\u042D\u043A\u0441\u043F\u043E\u0440\u0442",
+  "settings.exportPath": "\u0424\u0430\u0439\u043B \u044D\u043A\u0441\u043F\u043E\u0440\u0442\u0430",
+  "settings.exportPath.desc": "\u041F\u0443\u0442\u044C \u0432\u043D\u0443\u0442\u0440\u0438 \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0430. \u041A\u043E\u043C\u0430\u043D\u0434\u044B \u044D\u043A\u0441\u043F\u043E\u0440\u0442\u0430 \u0432 TSV \u0438 CSV \u043D\u0430\u0445\u043E\u0434\u044F\u0442\u0441\u044F \u0432 \u043F\u0430\u043B\u0438\u0442\u0440\u0435 \u043A\u043E\u043C\u0430\u043D\u0434.",
+  "settings.syntax": "\u0421\u0438\u043D\u0442\u0430\u043A\u0441\u0438\u0441",
+  "settings.syntax.1": "\u041E\u0431\u044B\u0447\u043D\u0430\u044F \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0430 \u2014 \u0432\u043E\u043F\u0440\u043E\u0441 \u0438 \u043E\u0442\u0432\u0435\u0442 \u0447\u0435\u0440\u0435\u0437 \u0434\u0432\u0430 \u0434\u0432\u043E\u0435\u0442\u043E\u0447\u0438\u044F:",
+  "settings.syntax.example1": "\u0421\u0442\u043E\u043B\u0438\u0446\u0430 \u0424\u0440\u0430\u043D\u0446\u0438\u0438::\u041F\u0430\u0440\u0438\u0436\nHola::\u043F\u0440\u0438\u0432\u0435\u0442",
+  "settings.syntax.2": "\u0422\u0440\u0438 \u0434\u0432\u043E\u0435\u0442\u043E\u0447\u0438\u044F \u0441\u043E\u0437\u0434\u0430\u044E\u0442 \u0435\u0449\u0451 \u043E\u0434\u043D\u0443 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0443 \xAB\u043E\u0442\u0432\u0435\u0442 \u2192 \u0432\u043E\u043F\u0440\u043E\u0441\xBB:",
+  "settings.syntax.example2": "\u0424\u0440\u0430\u043D\u0446\u0438\u044F:::\u041F\u0430\u0440\u0438\u0436",
+  "settings.syntax.3": "\u041C\u043D\u043E\u0433\u043E\u0441\u0442\u0440\u043E\u0447\u043D\u0430\u044F \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0430 \u2014 \u0432\u043E\u043F\u0440\u043E\u0441, \u0441\u0442\u0440\u043E\u043A\u0430 \xAB?\xBB, \u043E\u0442\u0432\u0435\u0442:",
+  "settings.syntax.example3": "\u0427\u0442\u043E \u0442\u0430\u043A\u043E\u0435 \u043F\u0435\u0440\u0435\u043E\u0431\u0443\u0447\u0435\u043D\u0438\u0435?\n?\n\u041C\u043E\u0434\u0435\u043B\u044C \u0437\u0430\u043F\u043E\u043C\u0438\u043D\u0430\u0435\u0442 \u0448\u0443\u043C \u043E\u0431\u0443\u0447\u0430\u044E\u0449\u0435\u0439 \u0432\u044B\u0431\u043E\u0440\u043A\u0438\n\u0438 \u0445\u0443\u0436\u0435 \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u043D\u0430 \u043D\u043E\u0432\u044B\u0445 \u0434\u0430\u043D\u043D\u044B\u0445.",
+  "settings.syntax.4": "\u041A\u0438\u0442\u0430\u0439\u0441\u043A\u0430\u044F \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0430 \u0440\u0430\u0441\u043F\u043E\u0437\u043D\u0430\u0451\u0442\u0441\u044F \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438: \u0438\u0435\u0440\u043E\u0433\u043B\u0438\u0444\u044B, \u043F\u0438\u043D\u044C\u0438\u043D\u044C \u0438 \u043F\u0435\u0440\u0435\u0432\u043E\u0434.",
+  "settings.syntax.example4": "\u6211:::w\u01D2 (\u044F)\n\u4F60:::n\u01D0 (\u0442\u044B)",
+  "settings.syntax.5": "\u041F\u0435\u0440\u0435\u0432\u043E\u0434 \u043C\u043E\u0436\u043D\u043E \u043F\u0438\u0441\u0430\u0442\u044C \u043F\u043E\u0441\u043B\u0435 \u0442\u0438\u0440\u0435 \u0438\u043B\u0438 \u043E\u0442\u0434\u0435\u043B\u044C\u043D\u044B\u043C \u043F\u043E\u043B\u0435\u043C:",
+  "settings.syntax.example5": "\u6211:::w\u01D2 \u2014 \u044F\n\u6211::w\u01D2::\u044F",
+  "settings.progress": "\u041F\u0440\u043E\u0433\u0440\u0435\u0441\u0441",
+  "settings.summary": "\u0421\u0435\u0439\u0447\u0430\u0441 \u0432 \u0431\u0430\u0437\u0435 {total} \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A, \u043A \u043F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u0438\u044E {due}.",
+  "settings.reset": "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u043F\u0440\u043E\u0433\u0440\u0435\u0441\u0441",
+  "settings.reset.desc": "\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u0440\u0430\u0441\u043F\u0438\u0441\u0430\u043D\u0438\u0435 \u043F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u0438\u0439 \u0438 \u0441\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0443. \u0421\u0430\u043C\u0438 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438 \u0432 \u0437\u0430\u043C\u0435\u0442\u043A\u0430\u0445 \u043E\u0441\u0442\u0430\u043D\u0443\u0442\u0441\u044F.",
+  "settings.reset.button": "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C",
+  "settings.resetConfirm.title": "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u043F\u0440\u043E\u0433\u0440\u0435\u0441\u0441?",
+  "settings.resetConfirm.message": "\u0412\u0441\u0435 \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B\u044B, \u043E\u0446\u0435\u043D\u043A\u0438 \u0438 \u0441\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0430 \u0431\u0443\u0434\u0443\u0442 \u0443\u0434\u0430\u043B\u0435\u043D\u044B. \u041A\u0430\u0440\u0442\u043E\u0447\u043A\u0438 \u0432 \u0437\u0430\u043C\u0435\u0442\u043A\u0430\u0445 \u043D\u0435 \u0438\u0437\u043C\u0435\u043D\u044F\u0442\u0441\u044F.",
+  "settings.resetConfirm.confirm": "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C"
+};
+var current = "en";
+var dictionary = en;
+function detectLanguage(preference) {
+  if (preference === "ru" || preference === "en") return preference;
+  return obsidianLanguage() === "ru" ? "ru" : "en";
+}
+function obsidianLanguage() {
+  var _a;
+  try {
+    const stored = window.localStorage.getItem("language");
+    if (stored) return stored.toLowerCase().slice(0, 2);
+  } catch (e) {
+  }
+  const moment = window.moment;
+  const locale = (_a = moment == null ? void 0 : moment.locale) == null ? void 0 : _a.call(moment);
+  return typeof locale === "string" ? locale.toLowerCase().slice(0, 2) : "en";
+}
+function setLanguage(preference) {
+  current = detectLanguage(preference);
+  dictionary = current === "ru" ? ru : en;
+}
+function t(key, vars) {
+  var _a;
+  const template = (_a = dictionary[key]) != null ? _a : en[key];
+  if (!vars) return template;
+  return template.replace(/\{(\w+)\}/g, (match, name) => {
+    const value = vars[name];
+    return value === void 0 ? match : String(value);
+  });
 }
 
 // src/srs.ts
@@ -565,15 +788,15 @@ function schedule(state, grade, now, config = DEFAULT_SRS_CONFIG) {
 }
 function formatDuration(ms) {
   const minutes = Math.round(ms / MINUTE);
-  if (minutes < 1) return "<1 \u043C\u0438\u043D";
-  if (minutes < 60) return `${minutes} \u043C\u0438\u043D`;
+  if (minutes < 1) return t("duration.lessMinute");
+  if (minutes < 60) return t("duration.minutes", { count: minutes });
   const hours = Math.round(ms / HOUR);
-  if (hours < 24) return `${hours} \u0447`;
+  if (hours < 24) return t("duration.hours", { count: hours });
   const days = Math.round(ms / DAY);
-  if (days < 60) return `${days} \u0434\u043D`;
+  if (days < 60) return t("duration.days", { count: days });
   const months = Math.round(days / 30.44);
-  if (days < 365) return `${months} \u043C\u0435\u0441`;
-  return `${(days / 365).toFixed(1)} \u0433`;
+  if (days < 365) return t("duration.months", { count: months });
+  return t("duration.years", { count: (days / 365).toFixed(1) });
 }
 function previewIntervals(state, now, config = DEFAULT_SRS_CONFIG) {
   const preview = {};
@@ -592,10 +815,10 @@ var import_obsidian = require("obsidian");
 var MINUTE2 = 60 * 1e3;
 var DAY2 = 24 * 60 * MINUTE2;
 var GRADE_META = [
-  { grade: 0, label: "\u0421\u043D\u043E\u0432\u0430", className: "again" },
-  { grade: 1, label: "\u0422\u0440\u0443\u0434\u043D\u043E", className: "hard" },
-  { grade: 2, label: "\u0425\u043E\u0440\u043E\u0448\u043E", className: "good" },
-  { grade: 3, label: "\u041B\u0435\u0433\u043A\u043E", className: "easy" }
+  { grade: 0, key: "grade.again", className: "again" },
+  { grade: 1, key: "grade.hard", className: "hard" },
+  { grade: 2, key: "grade.good", className: "good" },
+  { grade: 3, key: "grade.easy", className: "easy" }
 ];
 function dateKey2(timestamp) {
   const date = new Date(timestamp);
@@ -667,7 +890,7 @@ var ReviewModal = class extends import_obsidian.Modal {
         component
       );
     } catch (error) {
-      console.error("Obsidianki: \u043D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043E\u0442\u0440\u0438\u0441\u043E\u0432\u0430\u0442\u044C markdown", error);
+      console.error("Obsidianki: failed to render markdown", error);
       el.setText(markdown);
     }
   }
@@ -677,7 +900,7 @@ var ReviewModal = class extends import_obsidian.Modal {
       const reversed = card.reversed === true;
       front.createDiv({
         cls: "obsidianki-front-label",
-        text: reversed ? "\u041F\u0435\u0440\u0435\u0432\u043E\u0434" : "\u0418\u0435\u0440\u043E\u0433\u043B\u0438\u0444\u044B"
+        text: t(reversed ? "front.label.translation" : "front.label.hanzi")
       });
       if (reversed) {
         front.createDiv({
@@ -692,7 +915,7 @@ var ReviewModal = class extends import_obsidian.Modal {
       }
       front.createDiv({
         cls: "obsidianki-front-hint",
-        text: reversed ? "\u0412\u0441\u043F\u043E\u043C\u043D\u0438\u0442\u0435 \u0438\u0435\u0440\u043E\u0433\u043B\u0438\u0444\u044B \u0438 \u043F\u0438\u043D\u044C\u0438\u043D\u044C" : "\u0412\u0441\u043F\u043E\u043C\u043D\u0438\u0442\u0435 \u043F\u0438\u043D\u044C\u0438\u043D\u044C \u0438 \u043F\u0435\u0440\u0435\u0432\u043E\u0434"
+        text: t(reversed ? "front.hint.reversed" : "front.hint.normal")
       });
       return;
     }
@@ -747,13 +970,13 @@ var ReviewModal = class extends import_obsidian.Modal {
     const meta = header.createDiv({ cls: "obsidianki-header-meta" });
     meta.createSpan({
       cls: "obsidianki-remaining",
-      text: `\u041E\u0441\u0442\u0430\u043B\u043E\u0441\u044C: ${remaining}`
+      text: t("remaining", { count: remaining })
     });
     const sourceButton = header.createEl("button", {
       cls: "obsidianki-source",
       attr: {
         title: card.sourcePath,
-        "aria-label": `\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0437\u0430\u043C\u0435\u0442\u043A\u0443: ${card.sourcePath}`
+        "aria-label": t("aria.openNote", { path: card.sourcePath })
       }
     });
     (0, import_obsidian.setIcon)(sourceButton, "file-text");
@@ -769,11 +992,11 @@ var ReviewModal = class extends import_obsidian.Modal {
     const actions = cardEl.createDiv({ cls: "obsidianki-actions" });
     const showButton = actions.createEl("button", {
       cls: "mod-cta obsidianki-show",
-      text: "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u043E\u0442\u0432\u0435\u0442"
+      text: t("showAnswer")
     });
     showButton.addEventListener("click", () => this.revealAnswer());
     const hint = root.createDiv({ cls: "obsidianki-hint" });
-    hint.setText("\u041F\u0440\u043E\u0431\u0435\u043B \u0438\u043B\u0438 Enter \u2014 \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u043E\u0442\u0432\u0435\u0442");
+    hint.setText(t("hint.reveal"));
   }
   revealAnswer() {
     var _a, _b, _c;
@@ -784,12 +1007,12 @@ var ReviewModal = class extends import_obsidian.Modal {
     (_a = this.contentEl.querySelector(".obsidianki-actions")) == null ? void 0 : _a.remove();
     (_b = this.contentEl.querySelector(".obsidianki-hint")) == null ? void 0 : _b.remove();
     const answer = cardEl.createDiv({ cls: "obsidianki-answer" });
-    answer.createDiv({ cls: "obsidianki-answer-label", text: "\u041E\u0442\u0432\u0435\u0442" });
+    answer.createDiv({ cls: "obsidianki-answer-label", text: t("answer") });
     const body = answer.createDiv({ cls: "obsidianki-answer-body" });
     this.renderAnswerContent(body, this.current);
     this.renderRatings(cardEl, this.current);
     const hint = (_c = this.contentEl.querySelector(".obsidianki-review")) == null ? void 0 : _c.createDiv({ cls: "obsidianki-hint" });
-    hint == null ? void 0 : hint.setText("1 \u2014 \u0441\u043D\u043E\u0432\u0430 \xB7 2 \u2014 \u0442\u0440\u0443\u0434\u043D\u043E \xB7 3 \u2014 \u0445\u043E\u0440\u043E\u0448\u043E \xB7 4 \u2014 \u043B\u0435\u0433\u043A\u043E");
+    hint == null ? void 0 : hint.setText(t("hint.grades"));
   }
   renderRatings(cardEl, state) {
     const now = Date.now();
@@ -799,7 +1022,7 @@ var ReviewModal = class extends import_obsidian.Modal {
       const button = ratings.createEl("button", {
         cls: `obsidianki-grade obsidianki-grade-${item.className}`
       });
-      button.createSpan({ cls: "obsidianki-grade-label", text: item.label });
+      button.createSpan({ cls: "obsidianki-grade-label", text: t(item.key) });
       button.createSpan({
         cls: "obsidianki-grade-interval",
         text: preview[item.grade]
@@ -840,21 +1063,21 @@ var ReviewModal = class extends import_obsidian.Modal {
     });
     const icon = root.createDiv({ cls: "obsidianki-done-icon" });
     (0, import_obsidian.setIcon)(icon, "check-circle");
-    root.createDiv({ cls: "obsidianki-done-title", text: "\u0413\u043E\u0442\u043E\u0432\u043E!" });
+    root.createDiv({ cls: "obsidianki-done-title", text: t("done.title") });
     root.createDiv({
       cls: "obsidianki-done-text",
-      text: `\u041F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u043E \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A: ${this.reviewed}. \u041D\u043E\u0432\u044B\u0445: ${this.newReviewed}.`
+      text: t("done.text", { reviewed: this.reviewed, newCount: this.newReviewed })
     });
     const due = this.plugin.getDueCount(Date.now());
     if (due > 0) {
       root.createDiv({
         cls: "obsidianki-done-note",
-        text: `\u041A \u043F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u0438\u044E \u0435\u0449\u0451 ${due} \u2014 \u043C\u043E\u0436\u043D\u043E \u0437\u0430\u043F\u0443\u0441\u0442\u0438\u0442\u044C \u0441\u0435\u0441\u0441\u0438\u044E \u0437\u0430\u043D\u043E\u0432\u043E.`
+        text: t("done.note", { due })
       });
     }
     const closeButton = root.createEl("button", {
       cls: "mod-cta",
-      text: "\u0417\u0430\u043A\u0440\u044B\u0442\u044C"
+      text: t("close")
     });
     closeButton.addEventListener("click", () => this.close());
   }
@@ -867,7 +1090,7 @@ var StatsModal = class extends import_obsidian.Modal {
   }
   onOpen() {
     var _a, _b;
-    this.titleEl.setText("\u0421\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0430 \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A");
+    this.titleEl.setText(t("stats.title"));
     const now = Date.now();
     const states = this.plugin.getScopedCards();
     const total = states.length;
@@ -878,15 +1101,15 @@ var StatsModal = class extends import_obsidian.Modal {
     const due = this.plugin.getDueCount(now);
     const today = (_a = this.plugin.history[dateKey2(now)]) != null ? _a : 0;
     const grid = this.contentEl.createDiv({ cls: "obsidianki-stats-grid" });
-    this.stat(grid, "\u0412\u0441\u0435\u0433\u043E \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A", total);
-    this.stat(grid, "\u041A \u043F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u0438\u044E", due);
-    this.stat(grid, "\u041D\u043E\u0432\u044B\u0435", newCount);
-    this.stat(grid, "\u0412 \u043E\u0431\u0443\u0447\u0435\u043D\u0438\u0438", learning);
-    this.stat(grid, "\u0421\u0435\u0433\u043E\u0434\u043D\u044F", today);
-    this.stat(grid, "\u0421\u0435\u0440\u0438\u044F \u0434\u043D\u0435\u0439", this.streak(now));
+    this.stat(grid, t("stats.total"), total);
+    this.stat(grid, t("stats.due"), due);
+    this.stat(grid, t("stats.new"), newCount);
+    this.stat(grid, t("stats.learning"), learning);
+    this.stat(grid, t("stats.today"), today);
+    this.stat(grid, t("stats.streak"), this.streak(now));
     const chartTitle = this.contentEl.createDiv({
       cls: "obsidianki-chart-title",
-      text: "\u041F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u0438\u044F \u0437\u0430 14 \u0434\u043D\u0435\u0439"
+      text: t("stats.chart")
     });
     chartTitle.style.marginTop = "20px";
     const chart = this.contentEl.createDiv({ cls: "obsidianki-chart" });
@@ -912,7 +1135,7 @@ var StatsModal = class extends import_obsidian.Modal {
     const footer = this.contentEl.createDiv({ cls: "obsidianki-stats-footer" });
     const startButton = footer.createEl("button", {
       cls: "mod-cta",
-      text: "\u041D\u0430\u0447\u0430\u0442\u044C \u043F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u0438\u0435"
+      text: t("stats.start")
     });
     startButton.addEventListener("click", () => {
       this.close();
@@ -954,7 +1177,7 @@ var ConfirmModal = class extends import_obsidian.Modal {
     this.titleEl.setText(this.heading);
     this.contentEl.createEl("p", { text: this.message });
     const actions = this.contentEl.createDiv({ cls: "obsidianki-confirm-actions" });
-    const cancel = actions.createEl("button", { text: "\u041E\u0442\u043C\u0435\u043D\u0430" });
+    const cancel = actions.createEl("button", { text: t("cancel") });
     cancel.addEventListener("click", () => this.close());
     const confirm = actions.createEl("button", {
       cls: "mod-warning",
@@ -978,95 +1201,80 @@ var ObsidiankiSettingTab = class extends import_obsidian2.PluginSettingTab {
     const { containerEl } = this;
     containerEl.empty();
     containerEl.addClass("obsidianki-settings");
-    new import_obsidian2.Setting(containerEl).setName("\u041A\u0430\u0440\u0442\u043E\u0447\u043A\u0438").setHeading();
-    new import_obsidian2.Setting(containerEl).setName("\u041F\u0430\u043F\u043A\u0430 \u0438\u043B\u0438 \u0437\u0430\u043C\u0435\u0442\u043A\u0430 \u0441 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0430\u043C\u0438").setDesc(
-      "\u041C\u043E\u0436\u043D\u043E \u0443\u043A\u0430\u0437\u0430\u0442\u044C \u043F\u0430\u043F\u043A\u0443 \u0438\u043B\u0438 \u043A\u043E\u043D\u043A\u0440\u0435\u0442\u043D\u0443\u044E \u0437\u0430\u043C\u0435\u0442\u043A\u0443 \u0441 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0430\u043C\u0438, \u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440 \xAB\u0410\u043D\u0433\u043B\u0438\u0439\u0441\u043A\u0438\u0439\xBB \u0438\u043B\u0438 \xAB\u0410\u043D\u0433\u043B\u0438\u0439\u0441\u043A\u0438\u0439/\u0421\u043B\u043E\u0432\u0430\xBB. \u041F\u0443\u0441\u0442\u043E \u2014 \u0438\u0441\u043A\u0430\u0442\u044C \u0432\u043E \u0432\u0441\u0451\u043C \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0435."
-    ).addText(
-      (text) => text.setPlaceholder("\u0410\u043D\u0433\u043B\u0438\u0439\u0441\u043A\u0438\u0439/\u0421\u043B\u043E\u0432\u0430").setValue(this.plugin.settings.folder).onChange(async (value) => {
+    new import_obsidian2.Setting(containerEl).setName(t("settings.language")).setDesc(t("settings.language.desc")).addDropdown(
+      (dropdown) => dropdown.addOption("auto", t("settings.auto")).addOption("ru", t("settings.ru")).addOption("en", t("settings.en")).setValue(this.plugin.settings.language).onChange(async (value) => {
+        this.plugin.settings.language = value;
+        await this.plugin.saveSettings();
+        this.display();
+      })
+    );
+    new import_obsidian2.Setting(containerEl).setName(t("settings.cards")).setHeading();
+    new import_obsidian2.Setting(containerEl).setName(t("settings.folder")).setDesc(t("settings.folder.desc")).addText(
+      (text) => text.setPlaceholder(t("settings.folder.placeholder")).setValue(this.plugin.settings.folder).onChange(async (value) => {
         this.plugin.settings.folder = normalizeFolder(value);
         await this.plugin.saveSettings();
       })
     );
-    new import_obsidian2.Setting(containerEl).setName("\u041D\u043E\u0432\u044B\u0445 \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A \u0432 \u0434\u0435\u043D\u044C").setDesc("\u0421\u043A\u043E\u043B\u044C\u043A\u043E \u043D\u043E\u0432\u044B\u0445 \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u0437\u0430 \u0434\u0435\u043D\u044C \u0432\u043E \u0432\u0441\u0435\u0445 \u0441\u0435\u0441\u0441\u0438\u044F\u0445.").addSlider(
+    new import_obsidian2.Setting(containerEl).setName(t("settings.newPerDay")).setDesc(t("settings.newPerDay.desc")).addSlider(
       (slider) => slider.setLimits(0, 100, 1).setValue(this.plugin.settings.newCardsPerDay).setDynamicTooltip().onChange(async (value) => {
         this.plugin.settings.newCardsPerDay = value;
         await this.plugin.saveSettings();
       })
     );
-    new import_obsidian2.Setting(containerEl).setName("\u0428\u0430\u0433\u0438 \u043E\u0431\u0443\u0447\u0435\u043D\u0438\u044F").setDesc(
-      "\u0418\u043D\u0442\u0435\u0440\u0432\u0430\u043B\u044B \u0432 \u043C\u0438\u043D\u0443\u0442\u0430\u0445 \u0447\u0435\u0440\u0435\u0437 \u0437\u0430\u043F\u044F\u0442\u0443\u044E. \xAB1, 10\xBB \u2014 \u043A\u0430\u043A \u0432 Anki: \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0430 \u0432\u0435\u0440\u043D\u0451\u0442\u0441\u044F \u0447\u0435\u0440\u0435\u0437 1 \u0438 10 \u043C\u0438\u043D\u0443\u0442, \u0437\u0430\u0442\u0435\u043C \u043F\u0435\u0440\u0435\u0439\u0434\u0451\u0442 \u043D\u0430 \u0434\u043D\u0438."
-    ).addText(
+    new import_obsidian2.Setting(containerEl).setName(t("settings.learningSteps")).setDesc(t("settings.learningSteps.desc")).addText(
       (text) => text.setPlaceholder("1, 10").setValue(this.plugin.settings.learningSteps).onChange(async (value) => {
         this.plugin.settings.learningSteps = value;
         await this.plugin.saveSettings();
       })
     );
-    new import_obsidian2.Setting(containerEl).setName("\u041E\u0431\u0440\u0430\u0442\u043D\u044B\u0435 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438").setDesc(
-      "\u0421\u043E\u0437\u0434\u0430\u0432\u0430\u0442\u044C \u043E\u0431\u0440\u0430\u0442\u043D\u044B\u0435 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438 \xAB\u043E\u0442\u0432\u0435\u0442 \u2192 \u0432\u043E\u043F\u0440\u043E\u0441\xBB. \u0414\u043B\u044F \u043A\u0438\u0442\u0430\u0439\u0441\u043A\u0438\u0445 \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A \u043E\u0431\u0440\u0430\u0442\u043D\u0430\u044F \u0441\u0442\u043E\u0440\u043E\u043D\u0430 \u2014 \u043F\u0435\u0440\u0435\u0432\u043E\u0434 \u2192 \u0438\u0435\u0440\u043E\u0433\u043B\u0438\u0444 \u0438 \u043F\u0438\u043D\u044C\u0438\u043D\u044C. \u041F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E \u0432\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u043E."
-    ).addToggle(
+    new import_obsidian2.Setting(containerEl).setName(t("settings.reverse")).setDesc(t("settings.reverse.desc")).addToggle(
       (toggle) => toggle.setValue(this.plugin.settings.reverseCards).onChange(async (value) => {
         this.plugin.settings.reverseCards = value;
         await this.plugin.saveSettings();
       })
     );
-    new import_obsidian2.Setting(containerEl).setName("\u041F\u0430\u043D\u0435\u043B\u044C \u0441\u0442\u0430\u0442\u0443\u0441\u0430").setDesc("\u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u0432\u043D\u0438\u0437\u0443 \u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A \u043A \u043F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u0438\u044E.").addToggle(
+    new import_obsidian2.Setting(containerEl).setName(t("settings.statusBar")).setDesc(t("settings.statusBar.desc")).addToggle(
       (toggle) => toggle.setValue(this.plugin.settings.showStatusBar).onChange(async (value) => {
         this.plugin.settings.showStatusBar = value;
         await this.plugin.saveSettings();
       })
     );
-    new import_obsidian2.Setting(containerEl).setName("\u042D\u043A\u0441\u043F\u043E\u0440\u0442").setHeading();
-    new import_obsidian2.Setting(containerEl).setName("\u0424\u0430\u0439\u043B \u044D\u043A\u0441\u043F\u043E\u0440\u0442\u0430").setDesc(
-      "\u041F\u0443\u0442\u044C \u0432\u043D\u0443\u0442\u0440\u0438 \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0430. \u041A\u043E\u043C\u0430\u043D\u0434\u044B \u044D\u043A\u0441\u043F\u043E\u0440\u0442\u0430 \u0432 TSV \u0438 CSV \u043D\u0430\u0445\u043E\u0434\u044F\u0442\u0441\u044F \u0432 \u043F\u0430\u043B\u0438\u0442\u0440\u0435 \u043A\u043E\u043C\u0430\u043D\u0434."
-    ).addText(
+    new import_obsidian2.Setting(containerEl).setName(t("settings.export")).setHeading();
+    new import_obsidian2.Setting(containerEl).setName(t("settings.exportPath")).setDesc(t("settings.exportPath.desc")).addText(
       (text) => text.setPlaceholder("obsidianki-export.tsv").setValue(this.plugin.settings.exportPath).onChange(async (value) => {
         this.plugin.settings.exportPath = value.trim() || "obsidianki-export.tsv";
         await this.plugin.saveSettings();
       })
     );
-    new import_obsidian2.Setting(containerEl).setName("\u0421\u0438\u043D\u0442\u0430\u043A\u0441\u0438\u0441").setHeading();
+    new import_obsidian2.Setting(containerEl).setName(t("settings.syntax")).setHeading();
     const syntax = containerEl.createDiv({ cls: "obsidianki-syntax" });
-    syntax.createEl("p", {
-      text: "\u041E\u0431\u044B\u0447\u043D\u0430\u044F \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0430 \u2014 \u0432\u043E\u043F\u0440\u043E\u0441 \u0438 \u043E\u0442\u0432\u0435\u0442 \u0447\u0435\u0440\u0435\u0437 \u0434\u0432\u0430 \u0434\u0432\u043E\u0435\u0442\u043E\u0447\u0438\u044F:"
-    });
-    syntax.createEl("pre", { text: "\u0421\u0442\u043E\u043B\u0438\u0446\u0430 \u0424\u0440\u0430\u043D\u0446\u0438\u0438::\u041F\u0430\u0440\u0438\u0436\nHola::\u043F\u0440\u0438\u0432\u0435\u0442" });
-    syntax.createEl("p", {
-      text: "\u0422\u0440\u0438 \u0434\u0432\u043E\u0435\u0442\u043E\u0447\u0438\u044F \u0441\u043E\u0437\u0434\u0430\u044E\u0442 \u0435\u0449\u0451 \u043E\u0434\u043D\u0443 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0443 \xAB\u043E\u0442\u0432\u0435\u0442 \u2192 \u0432\u043E\u043F\u0440\u043E\u0441\xBB:"
-    });
-    syntax.createEl("pre", { text: "\u0424\u0440\u0430\u043D\u0446\u0438\u044F:::\u041F\u0430\u0440\u0438\u0436" });
-    syntax.createEl("p", {
-      text: "\u041C\u043D\u043E\u0433\u043E\u0441\u0442\u0440\u043E\u0447\u043D\u0430\u044F \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0430 \u2014 \u0432\u043E\u043F\u0440\u043E\u0441, \u0441\u0442\u0440\u043E\u043A\u0430 \xAB?\xBB, \u043E\u0442\u0432\u0435\u0442:"
-    });
-    syntax.createEl("pre", {
-      text: "\u0427\u0442\u043E \u0442\u0430\u043A\u043E\u0435 \u043F\u0435\u0440\u0435\u043E\u0431\u0443\u0447\u0435\u043D\u0438\u0435?\n?\n\u041C\u043E\u0434\u0435\u043B\u044C \u0437\u0430\u043F\u043E\u043C\u0438\u043D\u0430\u0435\u0442 \u0448\u0443\u043C \u043E\u0431\u0443\u0447\u0430\u044E\u0449\u0435\u0439 \u0432\u044B\u0431\u043E\u0440\u043A\u0438\n\u0438 \u0445\u0443\u0436\u0435 \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u043D\u0430 \u043D\u043E\u0432\u044B\u0445 \u0434\u0430\u043D\u043D\u044B\u0445."
-    });
-    syntax.createEl("p", {
-      text: "\u041A\u0438\u0442\u0430\u0439\u0441\u043A\u0430\u044F \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0430 \u0440\u0430\u0441\u043F\u043E\u0437\u043D\u0430\u0451\u0442\u0441\u044F \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438: \u0438\u0435\u0440\u043E\u0433\u043B\u0438\u0444\u044B, \u043F\u0438\u043D\u044C\u0438\u043D\u044C \u0438 \u043F\u0435\u0440\u0435\u0432\u043E\u0434."
-    });
-    syntax.createEl("pre", { text: "\u6211:::w\u01D2 (\u044F)\n\u4F60:::n\u01D0 (\u0442\u044B)" });
-    syntax.createEl("p", {
-      text: "\u041F\u0435\u0440\u0435\u0432\u043E\u0434 \u043C\u043E\u0436\u043D\u043E \u043F\u0438\u0441\u0430\u0442\u044C \u043F\u043E\u0441\u043B\u0435 \u0442\u0438\u0440\u0435 \u0438\u043B\u0438 \u043E\u0442\u0434\u0435\u043B\u044C\u043D\u044B\u043C \u043F\u043E\u043B\u0435\u043C:"
-    });
-    syntax.createEl("pre", { text: "\u6211:::w\u01D2 \u2014 \u044F\n\u6211::w\u01D2::\u044F" });
-    new import_obsidian2.Setting(containerEl).setName("\u041F\u0440\u043E\u0433\u0440\u0435\u0441\u0441").setHeading();
+    syntax.createEl("p", { text: t("settings.syntax.1") });
+    syntax.createEl("pre", { text: t("settings.syntax.example1") });
+    syntax.createEl("p", { text: t("settings.syntax.2") });
+    syntax.createEl("pre", { text: t("settings.syntax.example2") });
+    syntax.createEl("p", { text: t("settings.syntax.3") });
+    syntax.createEl("pre", { text: t("settings.syntax.example3") });
+    syntax.createEl("p", { text: t("settings.syntax.4") });
+    syntax.createEl("pre", { text: t("settings.syntax.example4") });
+    syntax.createEl("p", { text: t("settings.syntax.5") });
+    syntax.createEl("pre", { text: t("settings.syntax.example5") });
+    new import_obsidian2.Setting(containerEl).setName(t("settings.progress")).setHeading();
     const total = this.plugin.getScopedCards().length;
     const due = this.plugin.getDueCount(Date.now());
     containerEl.createEl("p", {
       cls: "obsidianki-settings-summary",
-      text: `\u0421\u0435\u0439\u0447\u0430\u0441 \u0432 \u0431\u0430\u0437\u0435 ${total} \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A, \u043A \u043F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u0438\u044E ${due}.`
+      text: t("settings.summary", { total, due })
     });
-    new import_obsidian2.Setting(containerEl).setName("\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u043F\u0440\u043E\u0433\u0440\u0435\u0441\u0441").setDesc(
-      "\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u0440\u0430\u0441\u043F\u0438\u0441\u0430\u043D\u0438\u0435 \u043F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u0438\u0439 \u0438 \u0441\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0443. \u0421\u0430\u043C\u0438 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438 \u0432 \u0437\u0430\u043C\u0435\u0442\u043A\u0430\u0445 \u043E\u0441\u0442\u0430\u043D\u0443\u0442\u0441\u044F."
-    ).addButton(
-      (button) => button.setButtonText("\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C").setWarning().onClick(() => {
+    new import_obsidian2.Setting(containerEl).setName(t("settings.reset")).setDesc(t("settings.reset.desc")).addButton(
+      (button) => button.setButtonText(t("settings.reset.button")).setWarning().onClick(() => {
         new ConfirmModal(
           this.app,
-          "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u043F\u0440\u043E\u0433\u0440\u0435\u0441\u0441?",
-          "\u0412\u0441\u0435 \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B\u044B, \u043E\u0446\u0435\u043D\u043A\u0438 \u0438 \u0441\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0430 \u0431\u0443\u0434\u0443\u0442 \u0443\u0434\u0430\u043B\u0435\u043D\u044B. \u041A\u0430\u0440\u0442\u043E\u0447\u043A\u0438 \u0432 \u0437\u0430\u043C\u0435\u0442\u043A\u0430\u0445 \u043D\u0435 \u0438\u0437\u043C\u0435\u043D\u044F\u0442\u0441\u044F.",
-          "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C",
+          t("settings.resetConfirm.title"),
+          t("settings.resetConfirm.message"),
+          t("settings.resetConfirm.confirm"),
           async () => {
             await this.plugin.resetProgress();
-            new import_obsidian2.Notice("\u041F\u0440\u043E\u0433\u0440\u0435\u0441\u0441 \u0441\u0431\u0440\u043E\u0448\u0435\u043D.");
+            new import_obsidian2.Notice(t("notice.progressReset"));
             this.display();
           }
         ).open();
@@ -1089,40 +1297,41 @@ var ObsidiankiPlugin = class extends import_obsidian3.Plugin {
   }
   async onload() {
     await this.loadPluginData();
-    this.addRibbonIcon("layers", "\u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u044C \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438", () => {
+    setLanguage(this.settings.language);
+    this.addRibbonIcon("layers", t("ribbonReview"), () => {
       void this.startReview();
     });
-    this.addRibbonIcon("bar-chart-2", "\u0421\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0430 \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A", () => {
+    this.addRibbonIcon("bar-chart-2", t("ribbonStats"), () => {
       new StatsModal(this.app, this).open();
     });
     this.addCommand({
       id: "start-review",
-      name: "\u041D\u0430\u0447\u0430\u0442\u044C \u043F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u0438\u0435",
+      name: t("cmd.startReview"),
       callback: () => void this.startReview()
     });
     this.addCommand({
       id: "review-current-note",
-      name: "\u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u044C \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438 \u0438\u0437 \u0442\u0435\u043A\u0443\u0449\u0435\u0439 \u0437\u0430\u043C\u0435\u0442\u043A\u0438",
+      name: t("cmd.reviewCurrentNote"),
       callback: () => void this.startReviewCurrentNote()
     });
     this.addCommand({
       id: "sync-cards",
-      name: "\u041E\u0431\u043D\u043E\u0432\u0438\u0442\u044C \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438",
+      name: t("cmd.sync"),
       callback: () => void this.syncVaultAndNotify()
     });
     this.addCommand({
       id: "show-stats",
-      name: "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u0441\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0443",
+      name: t("cmd.stats"),
       callback: () => new StatsModal(this.app, this).open()
     });
     this.addCommand({
       id: "export-tsv",
-      name: "\u042D\u043A\u0441\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438 \u0432 TSV (Anki)",
+      name: t("cmd.exportTsv"),
       callback: () => void this.exportCards("tsv")
     });
     this.addCommand({
       id: "export-csv",
-      name: "\u042D\u043A\u0441\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438 \u0432 CSV",
+      name: t("cmd.exportCsv"),
       callback: () => void this.exportCards("csv")
     });
     this.addSettingTab(new ObsidiankiSettingTab(this.app, this));
@@ -1184,6 +1393,7 @@ var ObsidiankiPlugin = class extends import_obsidian3.Plugin {
       Math.min(500, Math.round(Number(this.settings.newCardsPerDay) || 0))
     );
     await this.savePluginData();
+    setLanguage(this.settings.language);
     this.updateStatusBar();
     this.scheduleRescan();
   }
@@ -1391,7 +1601,11 @@ var ObsidiankiPlugin = class extends import_obsidian3.Plugin {
   async syncVaultAndNotify() {
     const result = await this.syncVault();
     new import_obsidian3.Notice(
-      `\u041A\u0430\u0440\u0442\u043E\u0447\u043A\u0438 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u044B: \u0432\u0441\u0435\u0433\u043E ${result.total}, \u0434\u043E\u0431\u0430\u0432\u043B\u0435\u043D\u043E ${result.added}, \u0443\u0434\u0430\u043B\u0435\u043D\u043E ${result.removed}.`
+      t("notice.synced", {
+        total: result.total,
+        added: result.added,
+        removed: result.removed
+      })
     );
   }
   // ——— очереди и статистика ———
@@ -1466,13 +1680,13 @@ var ObsidiankiPlugin = class extends import_obsidian3.Plugin {
       }
     } catch (error) {
       console.error("Obsidianki: \u043E\u0448\u0438\u0431\u043A\u0430 \u0441\u0438\u043D\u0445\u0440\u043E\u043D\u0438\u0437\u0430\u0446\u0438\u0438", error);
-      new import_obsidian3.Notice("\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044C \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438. \u041F\u043E\u0434\u0440\u043E\u0431\u043D\u043E\u0441\u0442\u0438 \u0432 \u043A\u043E\u043D\u0441\u043E\u043B\u0438.");
+      new import_obsidian3.Notice(t("notice.syncError"));
       return;
     }
     const queue = this.buildQueue(Date.now(), specificPath);
     if (queue.length === 0) {
       new import_obsidian3.Notice(
-        specificPath ? "\u0412 \u044D\u0442\u043E\u0439 \u0437\u0430\u043C\u0435\u0442\u043A\u0435 \u043D\u0435\u0442 \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A \u043A \u043F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u0438\u044E." : "\u041D\u0435\u0442 \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A \u043A \u043F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u0438\u044E."
+        specificPath ? t("notice.noCardsNote") : t("notice.noCards")
       );
       this.updateStatusBar();
       return;
@@ -1483,7 +1697,7 @@ var ObsidiankiPlugin = class extends import_obsidian3.Plugin {
   async startReviewCurrentNote() {
     const file = this.app.workspace.getActiveFile();
     if (!file || file.extension !== "md") {
-      new import_obsidian3.Notice("\u041E\u0442\u043A\u0440\u043E\u0439\u0442\u0435 \u0437\u0430\u043C\u0435\u0442\u043A\u0443 \u0441 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0430\u043C\u0438.");
+      new import_obsidian3.Notice(t("notice.openNote"));
       return;
     }
     await this.startReview(file.path);
@@ -1495,17 +1709,17 @@ var ObsidiankiPlugin = class extends import_obsidian3.Plugin {
         (left, right) => left.sourcePath.localeCompare(right.sourcePath) || left.line - right.line
       );
       if (states.length === 0) {
-        new import_obsidian3.Notice("\u041D\u0435\u0442 \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A \u0434\u043B\u044F \u044D\u043A\u0441\u043F\u043E\u0440\u0442\u0430.");
+        new import_obsidian3.Notice(t("notice.noExport"));
         return;
       }
       const path = (0, import_obsidian3.normalizePath)(
         withExtension(this.settings.exportPath || "obsidianki-export.tsv", format)
       );
       await this.app.vault.adapter.write(path, buildExport(states, format, true));
-      new import_obsidian3.Notice(`\u042D\u043A\u0441\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u043E ${states.length} \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A \u0432 ${path}`);
+      new import_obsidian3.Notice(t("notice.exported", { count: states.length, path }));
     } catch (error) {
       console.error("Obsidianki: \u043E\u0448\u0438\u0431\u043A\u0430 \u044D\u043A\u0441\u043F\u043E\u0440\u0442\u0430", error);
-      new import_obsidian3.Notice("\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u044D\u043A\u0441\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438. \u041F\u043E\u0434\u0440\u043E\u0431\u043D\u043E\u0441\u0442\u0438 \u0432 \u043A\u043E\u043D\u0441\u043E\u043B\u0438.");
+      new import_obsidian3.Notice(t("notice.exportError"));
     }
   }
   // ——— статус-бар ———
@@ -1533,12 +1747,12 @@ var ObsidiankiPlugin = class extends import_obsidian3.Plugin {
     const available = Math.min(fresh, this.getAvailableNew(now));
     const count = due + available;
     this.statusBarEl.setText(
-      count > 0 ? `\u0410\u043D\u043A\u0438: ${count} \u043A \u043F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u0438\u044E` : "\u0410\u043D\u043A\u0438: \u0432\u0441\u0451 \u043F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u043E"
+      count > 0 ? t("status.due", { count }) : t("status.done")
     );
     this.statusBarEl.toggleClass("obsidianki-status-due", count > 0);
     this.statusBarEl.setAttribute(
       "title",
-      `\u041F\u0440\u043E\u0441\u0440\u043E\u0447\u0435\u043D\u043E: ${due}. \u041D\u043E\u0432\u044B\u0445 \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u043E: ${available}.`
+      t("status.title", { due, available })
     );
   }
 };
