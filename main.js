@@ -1092,6 +1092,9 @@ var ObsidiankiPlugin = class extends import_obsidian3.Plugin {
     this.addRibbonIcon("layers", "\u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u044C \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438", () => {
       void this.startReview();
     });
+    this.addRibbonIcon("bar-chart-2", "\u0421\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0430 \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A", () => {
+      new StatsModal(this.app, this).open();
+    });
     this.addCommand({
       id: "start-review",
       name: "\u041D\u0430\u0447\u0430\u0442\u044C \u043F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u0438\u0435",
