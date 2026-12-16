@@ -1,9 +1,9 @@
 {
   "id": "obsidianki",
   "name": "Obsidianki",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "minAppVersion": "1.6.0",
-  "description": "Карточки и интервальное повторение в стиле Anki для любых языков и тем: статистика и экспорт в TSV/CSV / Anki-style flashcards and spaced repetition for any language or topic with statistics and TSV/CSV export.",
+  "description": "Anki-style flashcards and spaced repetition for any language or topic with statistics and TSV/CSV export / Карточки и интервальное повторение в стиле Anki для любых языков и тем: статистика и экспорт в TSV/CSV.",
   "author": "stepa",
   "authorUrl": "",
   "isDesktopOnly": false
